@@ -27,6 +27,8 @@ void shouldRejectDuplicatedId() {
 }
 ```
 
+[[Ver la prueba shouldRejectDuplicatedId en el repositorio](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L193)](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L193).
+
 En el **Arrange**, se construyen las dos personas y se registra la primera. Esta llamada previa a `registerVoter` prepara el escenario “ya hay alguien registrado con ese documento”.
 
 En el **Act**, se intenta registrar a la segunda persona con el mismo identificador.
@@ -43,6 +45,8 @@ Este ejemplo muestra que Arrange no se limita a construir objetos: también pued
 - Usar nombres descriptivos que expresen el comportamiento esperado y, cuando corresponda, su condición mediante la estructura `shouldXWhenY`. Por ejemplo, `shouldRejectWhenIdIsZero`. Se conservaron los nombres acordados en la matriz del equipo, como `shouldRejectDuplicatedId`.
 - Verificar resultados concretos mediante aserciones como `assertEquals`.
 
+[[Ver la prueba shouldRejectWhenIdIsZero en el repositorio](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L167)](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L167).
+
 ## Preparación común e independencia
 
 En `RegistryTest`, cada prueba recibe una instancia nueva:
@@ -54,8 +58,14 @@ void setUp() {
 }
 ```
 
+[[Ver setUp y su documentación en el repositorio](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L34)](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L34).
+
 Esto evita repetir la construcción de Registry en cada prueba y garantiza que ninguna herede identificadores registrados por otra.
 
 Esta independencia es especialmente importante desde la implementación de duplicados: Registry guarda los identificadores aceptados en un `Set` de instancia. Si varias pruebas compartieran el mismo Registry, sus resultados podrían depender del orden de ejecución.
 
 El conjunto tampoco debe ser `static`, porque entonces los identificadores se compartirían entre distintas instancias y crear un Registry nuevo no bastaría para aislar las pruebas.
+
+## Versión del código referenciada
+
+Los enlaces apuntan al commit `f3b0bf0`, correspondiente a la versión de `master` verificada durante el cierre con 22 pruebas pasando. Se utiliza una versión fija para que los enlaces conserven el código y las líneas citadas aunque el repositorio cambie posteriormente.
