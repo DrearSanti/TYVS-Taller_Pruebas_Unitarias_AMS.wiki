@@ -1,73 +1,103 @@
-# Clases de Equivalencia y Valores Límite
+<head></head><h1 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Clases de Equivalencia y Valores Límite</span></h1><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Por qué esta técnica</span></h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>El espacio de entradas de<span class="Apple-converted-space"> </span></span><code><span>registerVoter(Person)</span></code><span><span class="Apple-converted-space"> </span>combina datos de la persona con el estado de los identificadores registrados.</span></p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Las clases de equivalencia agrupan entradas que, según la especificación, deben recibir el mismo tratamiento. Elegir representantes reduce el número de pruebas, aunque no garantiza que todos los valores de una clase estén correctamente implementados.</span></p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Los valores límite complementan esos representantes porque permiten detectar errores en las fronteras, como usar<span class="Apple-converted-space"> </span></span><code><span>&lt;</span></code><span><span class="Apple-converted-space"> </span>en lugar de<span class="Apple-converted-space"> </span></span><code><span>&lt;=</span></code><span>.</span></p><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Particiones del dominio</span></h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Las siguientes clases consideran el orden R1 → R7. Cada resultado presupone que se han superado las validaciones anteriores.</span></p>
+Clase | Condición | Resultado
+-- | -- | --
+Persona ausente | person == null | INVALID
+Identificador no positivo | Persona no nula e id <= 0 | INVALID
+Persona fallecida | Persona no nula, identificador positivo y alive == false | DEAD
+Edad negativa | Persona viva, identificador positivo y edad menor que 0 | INVALID_AGE
+Edad superior al máximo | Persona viva, identificador positivo y edad mayor que 120 | INVALID_AGE
+Menor de edad | Persona viva, identificador positivo y edad entre 0 y 17 | UNDERAGE
+Documento duplicado | Persona viva, edad entre 18 y 120 e identificador positivo ya registrado | DUPLICATED
+Registro válido | Persona viva, edad entre 18 y 120 e identificador positivo no registrado | VALID
+
+<p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>El identificador -5 del caso 3 representa la clase de identificadores negativos. La pareja que rodea la frontera de validez del identificador es 0 y 1.</span></p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Los pares de edades mantienen válidas las demás condiciones para comprobar la clasificación a cada lado de la frontera. Los casos de identificadores 0 y 1 utilizan edades distintas, pero ambas son adultas y válidas.</span></p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Una mutación que cambie un operador relacional puede desplazar la frontera. Por ejemplo, sustituir<span class="Apple-converted-space"> </span></span><code><span>edad &lt; 18</span></code><span><span class="Apple-converted-space"> </span>por<span class="Apple-converted-space"> </span></span><code><span>edad &lt;= 18</span></code><span>provoca que el caso de 18 años sea rechazado y que su prueba falle.</span></p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>No es necesario que fallen ambos extremos: un solo valor puede detectar una mutación concreta. Probar los dos lados comprueba el comportamiento esperado de las clases vecinas.</span></p><h3 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Edad cero y precedencia</span></h3><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>La edad 0 es biológicamente válida, por lo que supera R4, pero corresponde a una persona menor de edad y se rechaza por R5 con UNDERAGE.</span></p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Este caso no demuestra por sí solo la precedencia entre R4 y R5. El caso de edad -1 sí permite detectar un orden incorrecto: si R5 se evaluara primero, devolvería UNDERAGE en lugar de INVALID_AGE.</span></p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>La prueba de una persona fallecida de 15 años comprueba otra precedencia: R3 se evalúa antes que R5, por lo que devuelve DEAD.</span></p><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Alcance y escenarios no cubiertos</span></h2><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li><p><strong><span>Nombre:</span></strong><span><span class="Apple-converted-space"> </span>no participa en ninguna regla de registro, por lo que no se definieron particiones de aceptación o rechazo basadas en él. El generador de nombres incluye cadenas vacías, pero no nombres nulos. El getter<span class="Apple-converted-space"> </span></span><code><span>getName()</span></code><span><span class="Apple-converted-space"> </span>no está cubierto directamente.</span></p></li><li><p><strong><span>Género:</span></strong><span><span class="Apple-converted-space"> </span>no participa en las decisiones de registro. Las propiedades generan los valores del enum para explorar combinaciones, pero no generan un género nulo ni prueban directamente<span class="Apple-converted-space"> </span></span><code><span>getGender()</span></code><span>.</span></p></li><li><p><strong><span>Valores extremos de edad:</span></strong><span><span class="Apple-converted-space"> </span>no se añadieron ejemplos específicos para los extremos de<span class="Apple-converted-space"> </span></span><code><span>int</span></code><span>. La propiedad de totalidad genera enteros y comprueba que el resultado no sea null y que no se produzcan excepciones. Esto no equivale a comprobar todos los valores ni todos los resultados esperados.</span></p></li><li><p><strong><span>Desbordamiento:</span></strong><span><span class="Apple-converted-space"> </span>Registry realiza comparaciones de edad, no operaciones aritméticas que puedan desbordarse.</span></p></li><li><p><strong><span>Estado después de un rechazo:</span></strong><span><span class="Apple-converted-space"> </span>repetir un rechazo comprueba estabilidad del resultado, pero no demuestra por sí solo que no se haya almacenado el documento. Una prueba adicional podría rechazar a una persona de 17 años y después aceptar el mismo identificador a los 18.</span></p></li><li><p><strong><span>Concurrencia y persistencia:</span></strong><span><span class="Apple-converted-space"> </span>están fuera del alcance del taller; el registro se conserva en memoria dentro de cada instancia.</span></p></li></ul><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Código de referencia</span></h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><span>Los enlaces corresponden al commit<span class="Apple-converted-space"> </span></span><code><span>f3b0bf0</span></code><span>, verificado con 22 pruebas pasando.</span></p><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li><p><a href="https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java"><span>RegistryTest: ejemplos de la matriz</span></a><span>.</span></p></li><li><p><a href="https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryPropertiesTest.java"><span>RegistryPropertiesTest: generadores y propiedades</span></a><span>.</span></p></li><li><p><a href="https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/main/java/edu/unisabana/tyvs/domain/service/Registry.java"><span>Registry: implementación y orden de las reglas</span></a><span>.</span></p></li></ul># Clases de Equivalencia y Valores Límite
 
 ## Por qué esta técnica
 
-El espacio de entradas de `registerVoter(Person)` es enorme: cualquier combinación de nombre, identificador, edad, género y estado de vida. Probarlo exhaustivamente es imposible.
+El espacio de entradas de `registerVoter(Person)` combina datos de la persona con el estado de los identificadores registrados.
 
-La partición en clases de equivalencia parte de que si un grupo de valores recibe el mismo tratamiento, basta probar un representante. A eso se suman los valores límite, porque los errores de programación se concentran en las fronteras entre clases: confundir `<` con `<=` desplaza el borde exactamente un valor y no afecta a ningún representante del centro de la clase.
+Las clases de equivalencia agrupan entradas que, según la especificación, deben recibir el mismo tratamiento. Elegir representantes reduce el número de pruebas, aunque no garantiza que todos los valores de una clase estén correctamente implementados.
+
+Los valores límite complementan esos representantes porque permiten detectar errores en las fronteras, como usar `<` en lugar de `<=`.
 
 ## Particiones del dominio
 
-**Nulidad**
+Las siguientes clases consideran el orden R1 → R7. Cada resultado presupone que se han superado las validaciones anteriores.
 
-- `person == null` conduce a INVALID por validación defensiva.
+| Clase | Condición | Resultado |
+|---|---|---|
+| Persona ausente | `person == null` | INVALID |
+| Identificador no positivo | Persona no nula e `id <= 0` | INVALID |
+| Persona fallecida | Persona no nula, identificador positivo y `alive == false` | DEAD |
+| Edad negativa | Persona viva, identificador positivo y edad menor que 0 | INVALID_AGE |
+| Edad superior al máximo | Persona viva, identificador positivo y edad mayor que 120 | INVALID_AGE |
+| Menor de edad | Persona viva, identificador positivo y edad entre 0 y 17 | UNDERAGE |
+| Documento duplicado | Persona viva, edad entre 18 y 120 e identificador positivo ya registrado | DUPLICATED |
+| Registro válido | Persona viva, edad entre 18 y 120 e identificador positivo no registrado | VALID |
 
-**Identificador**
-
-- Formato inválido: id ≤ 0 conduce a INVALID. Límites: 0 y -1.
-- Duplicado: id ya registrado conduce a DUPLICATED.
-- Único: id no registrado, continúa la evaluación.
-
-**Estado de vida**
-
-- `alive = false` conduce a DEAD, con independencia de la edad.
-- `alive = true` continúa la evaluación.
-
-**Edad**
-
-- Inválida por defecto: edad < 0 conduce a INVALID_AGE. Límite: -1.
-- Menor de edad: 0 ≤ edad < 18 conduce a UNDERAGE. Límites: 0 y 17.
-- Válida: 18 ≤ edad ≤ 120 contribuye a VALID. Límites: 18 y 120.
-- Inválida por exceso: edad > 120 conduce a INVALID_AGE. Límite: 121.
+Estas ocho clases distinguen las principales causas de rechazo y aceptación. Se supera el mínimo de cinco clases cubiertas solicitado en la rúbrica.
 
 ## Matriz de pruebas
 
+Salvo donde se indica un registro previo, cada prueba comienza con una instancia nueva de Registry.
+
 | # | Caso | Entrada | Esperado | Test que lo cubre | Regla |
 |---|---|---|---|---|---|
-| 1 | Persona nula | null | INVALID | shouldReturnInvalidWhenPersonIsNull | R1 |
-| 2 | Id cero | id=0, edad=25, vivo | INVALID | shouldRejectWhenIdIsZero | R2 |
-| 3 | Id negativo | id=-5, edad=25, vivo | INVALID | shouldRejectWhenIdIsNegative | R2 |
-| 4 | Persona muerta | id=2, edad=40, no vivo | DEAD | shouldRejectDeadPerson | R3 |
-| 5 | Muerta y menor de edad | id=3, edad=15, no vivo | DEAD | shouldReturnDeadWhenPersonIsDeadAndUnderage | R3 sobre R5 |
-| 6 | Edad negativa | id=4, edad=-1, vivo | INVALID_AGE | shouldRejectInvalidAgeBelowZero | R4 |
-| 7 | Edad sobre el máximo | id=5, edad=121, vivo | INVALID_AGE | shouldRejectInvalidAgeOver120 | R4 |
-| 8 | Recién nacido | id=6, edad=0, vivo | UNDERAGE | shouldRejectUnderageAtZero | R5 |
-| 9 | Menor por un año | id=7, edad=17, vivo | UNDERAGE | shouldRejectUnderageAt17 | R5 |
-| 10 | Mayor de edad exacto | id=8, edad=18, vivo | VALID | shouldAcceptAdultAt18 | R5 |
-| 11 | Edad máxima válida | id=9, edad=120, vivo | VALID | shouldAcceptMaxAge120 | R4 |
-| 12 | Camino feliz | id=1, edad=30, vivo | VALID | shouldRegisterValidPerson | R7 |
-| 13 | Mismo id dos veces | id=777, edad=25, vivo (dos veces) | DUPLICATED | shouldRejectDuplicatedId | R6 |
-| 14 | Id distinto tras registro | id=778 después de 777 | VALID | shouldAcceptDifferentIdAfterRegistration | R6 |
+| 1 | Persona nula | `null` | INVALID | `shouldReturnInvalidWhenPersonIsNull` | R1 |
+| 2 | Id cero | id=0, edad=25, viva | INVALID | `shouldRejectWhenIdIsZero` | R2 |
+| 3 | Id negativo | id=-5, edad=25, viva | INVALID | `shouldRejectWhenIdIsNegative` | R2 |
+| 4 | Persona fallecida | id=2, edad=40, no viva | DEAD | `shouldRejectDeadPerson` | R3 |
+| 5 | Fallecida y menor de edad | id=3, edad=15, no viva | DEAD | `shouldReturnDeadWhenPersonIsDeadAndUnderage` | Precedencia R3 sobre R5 |
+| 6 | Edad negativa | id=4, edad=-1, viva | INVALID_AGE | `shouldRejectInvalidAgeBelowZero` | R4 |
+| 7 | Edad sobre el máximo | id=5, edad=121, viva | INVALID_AGE | `shouldRejectInvalidAgeOver120` | R4 |
+| 8 | Recién nacido | id=6, edad=0, viva | UNDERAGE | `shouldRejectUnderageAtZero` | R4 y R5 |
+| 9 | Menor por un año | id=7, edad=17, viva | UNDERAGE | `shouldRejectUnderageAt17` | R5 |
+| 10 | Mayor de edad exacto | id=8, edad=18, viva | VALID | `shouldAcceptAdultAt18` | R5 y R7 |
+| 11 | Edad máxima válida | id=9, edad=120, viva | VALID | `shouldAcceptMaxAge120` | R4 y R7 |
+| 12 | Camino feliz | id=1, edad=30, viva | VALID | `shouldRegisterValidPerson` | R7 |
+| 13 | Mismo id dos veces | Dos personas vivas de 25 años con id=777, registradas en secuencia | DUPLICATED en el segundo intento | `shouldRejectDuplicatedId` | R6 |
+| 14 | Id distinto tras registro | Persona viva de 30 años con id=778, después de aceptar id=777 | VALID | `shouldAcceptDifferentIdAfterRegistration` | R6 y R7 |
 
-Son 14 casos sobre 6 clases de equivalencia. La rúbrica exige un mínimo de 5 clases cubiertas.
+Son 14 pruebas por ejemplo. Las 8 propiedades complementan esta matriz y llevan la suite a 22 pruebas.
 
 ## Justificación de los bordes
 
-Los valores límite están elegidos en parejas que encierran cada frontera por ambos lados. Esa simetría es deliberada y tiene un efecto medible en las pruebas de mutación.
-
 | Frontera | Par de valores | Casos |
 |---|---|---|
-| MIN_VALID_AGE = 0 | -1 y 0 | 6 y 8 |
-| MIN_AGE = 18 | 17 y 18 | 9 y 10 |
-| MAX_VALID_AGE = 120 | 120 y 121 | 11 y 7 |
-| id > 0 | -1, 0 y 1 | 3, 2 y 12 |
+| Edad mínima biológicamente válida: 0 | -1 y 0 | 6 y 8 |
+| Mayoría de edad: 18 | 17 y 18 | 9 y 10 |
+| Edad máxima válida: 120 | 120 y 121 | 11 y 7 |
+| Identificador mínimo válido: 1 | 0 y 1 | 2 y 12 |
 
-Un mutante que reemplace `<` por `<=` en cualquiera de esas comparaciones desplaza la frontera un valor. Con solo uno de los dos extremos del par, el mutante sobrevive: la prueba sigue pasando porque su valor quedó lejos del borde desplazado. Con ambos, alguno de los dos cae del lado equivocado y la prueba falla, eliminando el mutante.
+El identificador -5 del caso 3 representa la clase de identificadores negativos. La pareja que rodea la frontera de validez del identificador es 0 y 1.
 
-El caso 8 (edad 0) merece atención aparte. El valor 0 pertenece simultáneamente a dos descripciones informales: es no negativo y es menor de edad. La prueba fija cuál de las dos reglas gana, y el resultado depende directamente de la decisión de diseño del orden R4 antes que R5.
+Los pares de edades mantienen válidas las demás condiciones para comprobar la clasificación a cada lado de la frontera. Los casos de identificadores 0 y 1 utilizan edades distintas, pero ambas son adultas y válidas.
 
-## Escenarios no cubiertos
+Una mutación que cambie un operador relacional puede desplazar la frontera. Por ejemplo, sustituir `edad < 18` por `edad <= 18` provoca que el caso de 18 años sea rechazado y que su prueba falle.
 
-- El campo `name` no participa en ninguna regla de negocio, por lo que no se particionó. Un nombre vacío o nulo no altera el resultado de `registerVoter`. Esto tiene una consecuencia en las pruebas de mutación, analizada en la página de Resultados.
-- El campo `gender` tampoco interviene en ninguna regla. Las propiedades de jqwik lo generan sobre todos sus valores para verificar precisamente que no influye.
-- El desbordamiento de `int` en la edad no se prueba con ejemplos; queda cubierto por la propiedad de totalidad.
+No es necesario que fallen ambos extremos: un solo valor puede detectar una mutación concreta. Probar los dos lados comprueba el comportamiento esperado de las clases vecinas.
+
+### Edad cero y precedencia
+
+La edad 0 es biológicamente válida, por lo que supera R4, pero corresponde a una persona menor de edad y se rechaza por R5 con UNDERAGE.
+
+Este caso no demuestra por sí solo la precedencia entre R4 y R5. El caso de edad -1 sí permite detectar un orden incorrecto: si R5 se evaluara primero, devolvería UNDERAGE en lugar de INVALID_AGE.
+
+La prueba de una persona fallecida de 15 años comprueba otra precedencia: R3 se evalúa antes que R5, por lo que devuelve DEAD.
+
+## Alcance y escenarios no cubiertos
+
+- **Nombre:** no participa en ninguna regla de registro, por lo que no se definieron particiones de aceptación o rechazo basadas en él. El generador de nombres incluye cadenas vacías, pero no nombres nulos. El getter `getName()` no está cubierto directamente.
+- **Género:** no participa en las decisiones de registro. Las propiedades generan los valores del enum para explorar combinaciones, pero no generan un género nulo ni prueban directamente `getGender()`.
+- **Valores extremos de edad:** no se añadieron ejemplos específicos para los extremos de `int`. La propiedad de totalidad genera enteros y comprueba que el resultado no sea null y que no se produzcan excepciones. Esto no equivale a comprobar todos los valores ni todos los resultados esperados.
+- **Desbordamiento:** Registry realiza comparaciones de edad, no operaciones aritméticas que puedan desbordarse.
+- **Estado después de un rechazo:** repetir un rechazo comprueba estabilidad del resultado, pero no demuestra por sí solo que no se haya almacenado el documento. Una prueba adicional podría rechazar a una persona de 17 años y después aceptar el mismo identificador a los 18.
+- **Concurrencia y persistencia:** están fuera del alcance del taller; el registro se conserva en memoria dentro de cada instancia.
+
+## Código de referencia
+
+Los enlaces corresponden al commit `f3b0bf0`, verificado con 22 pruebas pasando.
+
+- [[RegistryTest: ejemplos de la matriz](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java)](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java).
+- [[RegistryPropertiesTest: generadores y propiedades](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryPropertiesTest.java)](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryPropertiesTest.java).
+- [[Registry: implementación y orden de las reglas](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/main/java/edu/unisabana/tyvs/domain/service/Registry.java)](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/main/java/edu/unisabana/tyvs/domain/service/Registry.java).
