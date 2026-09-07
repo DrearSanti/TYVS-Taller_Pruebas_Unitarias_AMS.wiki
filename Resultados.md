@@ -115,6 +115,8 @@ dominio, y por lo tanto no hay comportamiento de negocio que proteger. Matarlo s
 
 La lectura correcta de este sobreviviente no es "faltan pruebas", sino "existe código sin regla de negocio asociada".
 
+El desglose por mutador confirma la naturaleza de los dos mutantes no eliminados. PIT los clasifica como NO_COVERAGE y no como SURVIVED: en todo el reporte, SURVIVED es 0. La distinción es exactamente la que sostiene el análisis anterior — un mutante SURVIVED es código que las pruebas ejecutan y cuya alteración no detectan; un mutante NO_COVERAGE es código que las pruebas nunca alcanzan. Los mutadores implicados son NullReturnValsMutator (8 generados, 7 eliminados) sobre getGender() y EmptyObjectReturnValsMutator (1 generado, 0 eliminados) sobre getName(). Todos los mutadores que atacan la lógica de decisión —ConditionalsBoundaryMutator (4/4), NegateConditionalsMutator (7/7), PrimitiveReturnsMutator (2/2)— quedaron eliminados al 100 %.
+
 ### Cobertura frente a mutación
 
 Los dos números miden cosas distintas:
