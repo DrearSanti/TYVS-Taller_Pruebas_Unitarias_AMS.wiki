@@ -54,7 +54,7 @@ La muestra reducida es id = 0, edad = 18, genero = MALE. jqwik llevó cada pará
 | `edu.unisabana.tyvs.domain.service` | 100 % | 100 % |
 | `edu.unisabana.tyvs.domain.model` | 93 % | n/a |
 
-<img width="959" height="155" alt="image" src="https://github.com/user-attachments/assets/e8e2aa60-a327-40ac-8183-5d3988bd7ffc" />
+<img width="959" height="151" alt="image" src="https://github.com/user-attachments/assets/05eec640-c238-479b-829f-0ec69dca5e6b" />
 
 
 Ambos umbrales (80 % global y 80 % en dominio) quedan superados. `Registry`, donde estan las siete reglas de negocio, alcanza 100 % de
@@ -76,7 +76,7 @@ Para cubrirlos habria que escribir pruebas que verifiquen que un getter devuelve
 | `edu.unisabana.tyvs.domain.service` | 100 % | 100 % (18/18) | 100 % |
 | `edu.unisabana.tyvs.domain.model` | 83 % | 67 % (4/6) | 100 % |
 
-<img width="959" height="293" alt="image" src="https://github.com/user-attachments/assets/916c2e77-0f09-442e-9ec2-70a484f18cd6" />
+<img width="957" height="287" alt="image" src="https://github.com/user-attachments/assets/cb171d93-abbf-431b-a865-181c5901ff69" />
 
 
 El umbral del enunciado es 60 % y el `pom.xml` lo tiene configurado como `mutationThreshold`, de modo que un valor menor haría fallar el build.
