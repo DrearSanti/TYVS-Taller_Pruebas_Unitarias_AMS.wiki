@@ -42,7 +42,22 @@ identificador en el `Set`. Extraer la decisión a un método sin estado —algo 
 
 **PENDIENTE — aporte de cada integrante.**
 
-> **Santiago:** [pendiente]
+> **Santiago:** Lo que más me cambió la forma de trabajar fue ver que el rojo
+> no es un trámite. En la iteración 4 la prueba de la edad -1 no falló con
+> "esperaba INVALID_AGE y obtuve VALID", que era lo que yo daba por hecho,
+> sino con "obtuve UNDERAGE": una regla que ya había escrito estaba
+> capturando el caso antes de tiempo. Escribiendo el código primero habría
+> obtenido el mismo resultado equivocado sin ninguna señal de que algo
+> estaba mal, porque el método devolvía un valor razonable. El mensaje del
+> fallo fue el que me dijo dónde mirar, y no era donde yo habría buscado.
+
+> Lo segundo fue entender para qué sirven los valores límite. Al principio
+> las pruebas de 18 y 120 me parecían de relleno, porque pasaron a la
+> primera y no dirigieron ningún diseño. En el reporte de PIT quedó claro
+> que son ellas las que matan los mutantes que corren la frontera un valor:
+> con solo el 17 y el 121, un `<=` en lugar de `<` habría sobrevivido sin
+> que nadie se enterara. Una prueba que pasa desde el primer intento puede
+> no aportar nada al diseño y aun así ser la única que protege una regla.
 >
 > **Mateo:** [pendiente]
 >
