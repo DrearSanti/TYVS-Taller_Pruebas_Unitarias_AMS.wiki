@@ -14,7 +14,7 @@ El repositorio base traía tres propiedades de referencia
 | `unRechazoNoDejaHuellaEnElRegistro` | Estructural | Idempotencia del rechazo: repetir una llamada rechazada sobre la misma instancia da el mismo resultado |
 | `todoIdNoPositivoEsRechazado` | Regla de negocio | R2 — todo id ≤ 0 devuelve INVALID |
 
-La de todo menor de edad y todo adulto se complementan entre sí, hacen que la condición de los 18 años parte el rango 0..120 sin huecos ni solapes.
+La de todo menor de edad y todo adulto se complementan entre sí, hacen que la condición de los 18 años parta el rango 0..120 sin huecos ni solapes.
 
 `unRechazoNoDejaHuellaEnElRegistro` es la única prueba que reutiliza la misma instancia de `Registry` en vez de crear una nueva cada vez, y por eso es la única que detecta un efecto de borde en el estado interno. Protege la Decisión 3: solo se almacenan los documentos de personas registradas. Si al implementar la regla 6 el identificador se llega a guardad antes de evaluar las demás reglas, una persona rechazada quedaría ocupando su propio documento y esta propiedad lo delataría.
 
