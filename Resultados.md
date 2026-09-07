@@ -48,8 +48,76 @@ La muestra reducida es id = 0, edad = 18, genero = MALE. jqwik llevó cada pará
 
 ## 2. Cobertura (JaCoCo)
 
-> **PENDIENTEEE**
+| Ámbito | Instrucciones | Ramas |
+|---|---|---|
+| Total del proyecto | 95 % | 100 % |
+| `edu.unisabana.tyvs.domain.service` | 100 % | 100 % |
+| `edu.unisabana.tyvs.domain.model` | 93 % | n/a |
+
+Ambos umbrales (80 % global y 80 % en dominio) quedan superados. `Registry`, donde estan las siete reglas de negocio, alcanza 100 % de
+instrucciones y ramas: no queda ninguna guarda sin ejercitar en sus dos salidas.
+
+### Líneas no cubiertas y por qué
+
+Las únicas seis instrucciones sin cubrir están en `Person`, que queda en 81 %. Corresponden a dos métodos completos, `getName()` y `getGender()`:
+
+No es un descuido de las pruebas. `Registry.registerVoter` consulta `getId()`, `getAge()` e `isAlive()` porque las reglas 2 a 7 dependen de esos tres campos, pero ninguna consulta el nombre ni el género. Esos dos getters no se ejecutan porque no hay comportamiento que los invoque.
+
+Para cubrirlos habria que escribir pruebas que verifiquen que un getter devuelve lo que se le pasó al constructor, sin ninguna regla detrás. Serían pruebas de acceso a datos, no de comportamiento, y decidimos mas bien no ponerlas, ya que la cifra subiría, pero la calidad verificada del sistema no.
 
 ## 3. Pruebas de mutación (PIT)
 
-> **TAMBIÉN PENDIENTE**
+| Ámbito | Line Coverage | Mutation Coverage | Test Strength |
+|---|---|---|---|
+| Total del proyecto | 93 % | 92 % (22/24) | 100 % (22/22) |
+| `edu.unisabana.tyvs.domain.service` | 100 % | 100 % (18/18) | 100 % |
+| `edu.unisabana.tyvs.domain.model` | 83 % | 67 % (4/6) | 100 % |
+
+El umbral del enunciado es 60 % y el `pom.xml` lo tiene configurado como `mutationThreshold`, de modo que un valor menor haría fallar el build.
+
+`Registry` elimina sus 18 mutantes: cada operador relacional, frontera y retorno que PIT alteró fue detectado por alguna prueba.
+
+### Análisis del mutante sobreviviente
+
+**Mutación introducida.** PIT aplicó al método `getName()` de `Person` la mutación *replaced return value with ""* (sustituir el valor de retorno por la cadena vacía). Esa mutación tembien esta en `getGender()`, cambiando el valor devuelto por `null`.
+
+**Por qué ninguna prueba lo detectó?** Un mutante muere cuando alguna prueba observa una diferencia de comportamiento entre el código original y el mutado. Aquí no hay ninguna prueba que llame a `getName()`, ni directa ni indirectamente: `Registry` no lo invoca en ninguna de sus siete reglas. El
+método mutado nunca llega a ejecutarse durante la suite, así que ninguna aserción puede notar el cambio. Coincide exactamente con lo que ya reportaba
+JaCoCo: ese método está en 0 % de cobertura.
+
+**Qué prueba lo eliminaría?** Una prueba directa sobre el getter:
+
+```java
+@Test
+@DisplayName("El nombre devuelto es el mismo que se recibio al construir")
+void shouldReturnTheNameGivenInConstructor() {
+    // Arrange
+    Person p = new Person("Luis", 777, 25, Gender.MALE, true);
+
+    // Act
+    String nombre = p.getName();
+
+    // Assert
+    assertEquals("Luis", nombre);
+}
+```
+
+Con ella, el mutante que devuelve `""` produciría un fallo y quedaría eliminado.
+
+**Por qué el equipo decidió no escribirla?** Esa prueba verificaría el comportamiento del lenguaje, no una regla del sistema: comprueba que un campo asignado en el constructor se devuelve intacto, algo que Java garantiza. El mutante sobrevive porque `getName()` no participa en ninguna decisión del
+dominio, y por lo tanto no hay comportamiento de negocio que proteger. Matarlo subiría la cifra sin aumentar la confianza en el sistema.
+
+La lectura correcta de este sobreviviente no es "faltan pruebas", sino "existe código sin regla de negocio asociada".
+
+### Cobertura frente a mutación
+
+Los dos números miden cosas distintas:
+
+- **La cobertura mide qué código se ejecutó.** Una prueba que llama a un método y no afirma nada sobre el resultado lo cuenta como cubierto.
+- **La mutación mide qué comportamiento se verificó.** Solo cuenta como eliminado el mutante que hace fallar alguna aserción.
+
+De ahí que la cobertura sea inflable y la mutación no: `assertTrue(true)` sube la primera y deja la segunda intacta.
+
+En este proyecto los dos números son cercanos (95 % y 92 %) y eso es una buena señal: indica que las pruebas no solo recorren el código, sino que verifican lo que hace. La diferencia entre ambas cifras se explica enteramente por los dos getters de `Person`.
+
+El dato más informativo es la separación entre **Mutation Coverage (92 %)** y **Test Strength (100 %)**. Test Strength calcula el porcentaje de mutantes eliminados considerando únicamente el código que las pruebas ejecutan. Que sea 100 % significa que, de todo lo que la suite recorre, no se le escapa ni una mutación. Los dos mutantes que sobreviven están en código que la suite nunca alcanza, no en código mal verificado. Es la diferencia entre pruebas débiles y código sin razón de negocio para ser probado, y en este proyecto es lo segundo.
