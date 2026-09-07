@@ -12,7 +12,7 @@ Se escribió `shouldRejectUnderageAt17`: una persona viva de 17 años con docume
 
 El resultado de `mvn clean test` fue:
 
-```
+```text
 [ERROR] RegistryTest.shouldRejectUnderageAt17:83
         expected: <UNDERAGE> but was: <VALID>
 ```
@@ -53,7 +53,7 @@ Se escribió `shouldRejectInvalidAgeBelowZero`: una persona viva con documento v
 
 El resultado de `mvn clean test` fue:
 
-```
+```text
 [ERROR] RegistryTest.shouldRejectInvalidAgeBelowZero:95
         expected: <INVALID_AGE> but was: <UNDERAGE>
 ```
@@ -124,7 +124,7 @@ if (p.getId() <= 0) {
 }
 ```
 
-Esta posición respeta el orden R1 → R2 → R3. Según ese orden, una persona con identificador inválido debe devolver INVALID aunque tampoco esté viva.
+Esta posición respeta el orden R1 → R2 → R3 acordado por el equipo y documentado en la página Inicio del Wiki. Según ese orden, una persona con identificador inválido debe devolver INVALID aunque tampoco esté viva.
 
 El resultado de `mvn clean test` fue:
 
@@ -202,7 +202,7 @@ registrados.add(p.getId());
 return RegisterResult.VALID;
 ```
 
-Solo se guarda el identificador cuando todas las validaciones anteriores han sido superadas. Así, un intento rechazado no ocupa el documento e impide un registro válido posterior.
+Solo se guarda el identificador cuando todas las validaciones anteriores han sido superadas, conforme a las decisiones de diseño documentadas en la página Inicio del Wiki. Así, un intento rechazado no ocupa el documento ni impide un registro válido posterior.
 
 El resultado de `mvn clean test` fue:
 
@@ -228,9 +228,9 @@ Se actualizó su documentación para explicar el estado que Registry ahora almac
 
 Si las pruebas compartieran una instancia, los identificadores registrados por una podrían afectar a las siguientes y hacer que el resultado dependiera del orden de ejecución.
 
-El conjunto es de instancia, no `static`. Un conjunto estático compartiría los identificadores incluso entre objetos Registry nuevos y rompería el aislamiento buscado.
+El conjunto es de instancia, no `static`. Un conjunto estático compartiría los identificadores incluso entre objetos Registry nuevos y rompería el aislamiento buscado. También comprometería la propiedad `elResultadoNoDependeDeLaInstancia`: registrar una persona válida en una instancia podría provocar que otra instancia la rechazara como duplicada.
 
-La ejecución posterior al refactor mantuvo las 16 pruebas en verde, incluidas las tres propiedades de jqwik.
+La ejecución posterior al refactor mantuvo las 16 pruebas en verde, incluidas las tres propiedades de jqwik existentes en ese momento.
 
 Aprendizaje: al incorporar estado, la preparación común deja de ser solo una forma de evitar código repetido; también garantiza que cada prueba empiece con un registro limpio. La revisión del refactor permitió hacer explícita esta condición de independencia.
 
@@ -240,7 +240,7 @@ Commit: `refactor: document state independence between tests (REFACTOR)` — `cd
 
 Se documentaron los defectos en `defectos.md` y se actualizaron comentarios y formato de las pruebas. Se comprobó que App y AppTest ya no estaban presentes y que JaCoCo no tenía una exclusión pendiente de App.
 
-La ejecución final de `mvn clean test` terminó con:
+Al finalizar las iteraciones 5 y 6, la ejecución de `mvn clean test` terminó con:
 
 ```text
 [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
@@ -251,3 +251,20 @@ Commits de cierre:
 
 - `docs: record defects and their verified fixes` — `ae07925`.
 - `refactor: update test documentation and formatting` — `3f3e0db`.
+
+## Verificación del cierre del equipo
+
+Después de integrar las contribuciones posteriores de Antonio y Santiago, se actualizó la rama `master` al commit `f3b0bf0` y se ejecutó `mvn clean test` desde `registraduria`.
+
+La ejecución del 6 de septiembre de 2026 terminó con:
+
+- 14 pruebas por ejemplo en `RegistryTest`.
+- 8 propiedades en `RegistryPropertiesTest`.
+- 22 pruebas en total, sin fallos, errores ni pruebas omitidas.
+
+```text
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
+
+Los totales de 14 y 16 pruebas registrados en las iteraciones 5 y 6 se conservan porque corresponden a sus ejecuciones históricas. El total de 22 refleja el estado del equipo en esta verificación de cierre.
