@@ -45,7 +45,7 @@ Este ejemplo muestra que Arrange no se limita a construir objetos: también pued
 - Usar nombres descriptivos que expresen el comportamiento esperado y, cuando corresponda, su condición mediante la estructura `shouldXWhenY`. Por ejemplo, `shouldRejectWhenIdIsZero`. Se conservaron los nombres acordados en la matriz del equipo, como `shouldRejectDuplicatedId`.
 - Verificar resultados concretos mediante aserciones como `assertEquals`.
 
-[[Ver la prueba shouldRejectWhenIdIsZero en el repositorio](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L167)](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L167).
+[Ver la prueba shouldRejectWhenIdIsZero en el repositorio](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L167)
 
 ## Preparación común e independencia
 
@@ -58,7 +58,7 @@ void setUp() {
 }
 ```
 
-[[Ver setUp y su documentación en el repositorio](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L34)](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L34).
+[Ver setUp y su documentación en el repositorio](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L34)
 
 Esto evita repetir la construcción de Registry en cada prueba y garantiza que ninguna herede identificadores registrados por otra.
 
