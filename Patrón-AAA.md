@@ -27,7 +27,7 @@ void shouldRejectDuplicatedId() {
 }
 ```
 
-[[Ver la prueba shouldRejectDuplicatedId en el repositorio](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L193)](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L193).
+[Ver la prueba shouldRejectDuplicatedId en el repositorio](https://github.com/DrearSanti/TYVS-Taller_Pruebas_Unitarias_AMS/blob/f3b0bf045ed3b9e5a7bd7a1aa5a2bacd82efbbf7/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L193)
 
 En el **Arrange**, se construyen las dos personas y se registra la primera. Esta llamada previa a `registerVoter` prepara el escenario “ya hay alguien registrado con ese documento”.
 
